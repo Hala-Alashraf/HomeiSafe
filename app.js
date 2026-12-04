@@ -238,6 +238,7 @@ $('#oLens').onchange = e => document.body.classList.toggle('lens', e.target.chec
 function setTest(on) {
   document.body.classList.toggle('test', on);
   if (on) { document.body.classList.remove('lens'); $('#oLens').checked = false; }
+  $('#op').hidden = true;
 }
 document.addEventListener('keydown', e => {
   const t = e.target, typing = t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'checkbox');
@@ -251,6 +252,24 @@ document.addEventListener('keydown', e => {
   else if (c === 'KeyR') { start(sc); render(); }
   else return;
   e.preventDefault();
+});
+// Touch devices (phone/iPad): triple-tap the invisible top-left corner to show or hide the operator bar.
+const OP = {
+  next: () => si < SC[sc].steps.length - 1 && enter(si + 1),
+  back: () => si >= 1 && enter(si - 1),
+  s1: () => { start(0); render(); },
+  s2: () => { start(1); render(); },
+  restart: () => { start(sc); render(); },
+  wipe: () => { fresh(); render(); }
+};
+$('#op').onclick = e => {
+  const b = e.target.closest('[data-op]'); if (!b) return;
+  if (b.dataset.op === 'close') $('#op').hidden = true; else OP[b.dataset.op]();
+};
+let taps = [];
+$('#hot').addEventListener('pointerdown', () => {
+  const n = Date.now(); taps = taps.filter(t => n - t < 700).concat(n);
+  if (taps.length >= 3) { taps = []; $('#op').hidden = !$('#op').hidden; }
 });
 if (new URLSearchParams(location.search).has('test')) setTest(true);
 
