@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeiSafe prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>HomeiSafe <span>Interactive prototype · CS1352 Task 2</span></h1>
+  <div class="opts" role="group" aria-label="Accessibility and display options">
+    <label><input type="checkbox" id="oBig"> Large text</label>
+    <label><input type="checkbox" id="oHC"> High contrast</label>
+    <label><input type="checkbox" id="oSpeak"> Spoken alerts</label>
+    <label id="lensL"><input type="checkbox" id="oLens"> Design lens</label>
+  </div>
+</header>
+
+<div class="grid">
+  <aside class="room">
+    <h2>Control room</h2>
+    <p class="small">Wizard-of-Oz: one teammate plays HomeiSafe and moves the story forward.</p>
+    <div id="scn" class="seg"></div>
+    <ol id="steps" class="steps"></ol>
+    <div class="nav">
+      <button id="back">Back</button>
+      <button id="next" class="ok">Next event</button>
+    </div>
+    <div class="nav">
+      <button id="restart">Restart scenario</button>
+      <button id="wipe">Reset everything</button>
+    </div>
+    <h3>What HomeiSafe senses</h3>
+    <dl id="sense"></dl>
+    <h3>Intervention level</h3>
+    <ol id="ladder" class="ladder"></ol>
+  </aside>
+
+  <main class="stage">
+    <section class="phone" aria-label="Phone">
+      <div class="status"><b id="clock">--:--</b><span>HomeiSafe</span></div>
+      <div id="screen" class="screen"></div>
+      <nav class="tabs" aria-label="App sections">
+        <button data-tab="home" aria-current="page">Home</button>
+        <button data-tab="learned">Learned</button>
+        <button data-tab="privacy">Privacy</button>
+      </nav>
+    </section>
+    <div class="side">
+      <section class="watch" id="watch" aria-label="Smartwatch" data-lens="Efficiency: answer in one tap"></section>
+      <section class="plugs" aria-label="Smart plugs" data-lens="Feedback: the real device confirms">
+        <h3>Smart plugs</h3>
+        <ul id="plugs"></ul>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="live" class="sr" aria-live="assertive"></div>
+<script src="app.js"></script>
+</body>
+</html>
